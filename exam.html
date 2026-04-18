@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>نظام الامتحانات الآمن</title>
+    <meta name="description" content="نظام امتحانات إلكتروني آمن — واجهة الطالب">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="load-overlay" id="load-overlay">
+        <div class="spin"></div>
+        <div class="load-txt">جاري التحميل...</div>
+    </div>
+
+    <div class="warn-screen" id="warn-screen">
+        <div class="warn-box">
+            <div class="warn-pulse"></div>
+            <div class="modal-ic bad"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h2>⚠️ تحذير!</h2>
+            <p id="warn-text">تم رصد خروجك من الامتحان!<br>المرة الجاية هيتم تسليمه تلقائياً وتسجيلك كمحاولة غش.</p>
+            <button class="btn btn-red" id="btn-dismiss-warn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> فهمت — رجعني
+            </button>
+        </div>
+    </div>
+
+    <div class="split-login" id="login-screen">
+        <div class="split-visual">
+            <div class="sv-inner">
+                <div class="sv-logo">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h2 id="sv-exam-title">نظام الامتحانات الآمن</h2>
+                <p id="sv-exam-sub">جاري التحميل...</p>
+                <div class="sv-features">
+                    <div class="sv-feat"><i class="fa-solid fa-shield-halved"></i> حماية ضد الغش</div>
+                    <div class="sv-feat"><i class="fa-solid fa-eye"></i> مراقبة ذكية</div>
+                    <div class="sv-feat"><i class="fa-solid fa-clock"></i> توقيت تلقائي</div>
+                </div>
+            </div>
+            <div class="sv-blobs">
+                <div class="blob b1"></div>
+                <div class="blob b2"></div>
+            </div>
+        </div>
+        <div class="split-form">
+            <div class="mobile-hero">
+                <div class="mh-logo">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <h1 id="mobile-exam-title">الامتحان</h1>
+            </div>
+            <div class="form-panel">
+                <h1 class="form-title">دخول الامتحان</h1>
+                <p class="form-sub" id="login-exam-title">جاري التحميل...</p>
+                <div class="login-err" id="login-err"></div>
+                <form id="login-form">
+                    <div class="field-wrap">
+                        <label for="student-name">الاسم الكامل</label>
+                        <input type="text" class="field" id="student-name" placeholder="اسمك الأول والأخير" required autocomplete="off">
+                    </div>
+                    <div class="field-wrap">
+                        <label for="father-name">اسم الأب</label>
+                        <input type="text" class="field" id="father-name" placeholder="اسم والدك" required autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-accent submit-wide" id="btn-start-exam">
+                        <i class="fa-solid fa-right-to-bracket"></i> دخول الامتحان
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="exam-ui" id="exam-ui">
+        <div class="exam-bar">
+            <div class="eb-right">
+                <div class="eb-logo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                </div>
+                <span class="eb-title" id="exam-title-bar"></span>
+            </div>
+            <div class="timer" id="timer-box">
+                <i class="fa-solid fa-clock"></i>
+                <span id="timer-val">00:00</span>
+            </div>
+        </div>
+        <div class="exam-prog-area">
+            <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+            <div class="prog-txt" id="prog-txt">السؤال 1 من 1</div>
+        </div>
+        <div class="exam-body">
+            <div class="q-card" id="q-card">
+                <div class="q-num-label" id="q-label"></div>
+                <div class="q-txt" id="q-txt"></div>
+                <div class="q-answers" id="q-opts"></div>
+            </div>
+            <div class="q-nav">
+                <button class="btn btn-soft" id="btn-prev"><i class="fa-solid fa-arrow-right"></i> السابق</button>
+                <button class="btn btn-accent" id="btn-next">التالي <i class="fa-solid fa-arrow-left"></i></button>
+                <button class="btn btn-green hidden" id="btn-submit"><i class="fa-solid fa-paper-plane"></i> تسليم</button>
+            </div>
+        </div>
+    </div>
+
+    <video id="screen-video" autoplay muted playsinline style="position:fixed;opacity:0;pointer-events:none;width:1px;height:1px;top:0;left:0;z-index:-1;"></video>
+
+    <div class="done-screen" id="done-screen">
+        <div class="done-card">
+            <div class="done-ic" id="done-ic"><i class="fa-solid fa-check"></i></div>
+            <h2 id="done-title">تم التسليم!</h2>
+            <p id="done-text">تم تسليم إجاباتك بنجاح.</p>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="modal-submit">
+        <div class="modal">
+            <button class="modal-x" id="modal-submit-x"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-ic warn"><i class="fa-solid fa-paper-plane"></i></div>
+            <h2>تأكيد التسليم</h2>
+            <p>هل أنت متأكد إنك عايز تسلم؟</p>
+            <div class="modal-btns">
+                <button class="btn btn-soft" id="btn-cancel-sub">رجوع</button>
+                <button class="btn btn-green" id="btn-final-sub"><i class="fa-solid fa-check"></i> تسليم نهائي</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/student.js"></script>
+</body>
+</html>
